@@ -1,0 +1,376 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --g:#123524;--g2:#1a4a32;--g3:#0d2419;
+    --gold:#C6A15B;--gold2:#a8884a;
+    --ivory:#F5F1E8;--char:#111111;
+    --slate:#5B646D;--maroon:#5A1E1E;
+    --text:#1a1a1a;--muted:#6b7280;
+  }
+  body{background:var(--char);color:var(--ivory);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(17,17,17,0.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(198,161,91,0.15)}
+  .nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;letter-spacing:0.08em;color:var(--gold)}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{color:rgba(245,241,232,0.7);text-decoration:none;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+  .nav-links a:hover{color:var(--gold)}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a1f12 0%,#111111 50%,#1a0d0d 100%)}
+  .hero-field{position:absolute;inset:0;opacity:0.07}
+  .hero-field svg{width:100%;height:100%}
+  .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(198,161,91,0.12);border:1px solid rgba(198,161,91,0.3);color:var(--gold);padding:0.35rem 0.9rem;border-radius:50px;font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem}
+  .hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:600;line-height:1.0;letter-spacing:-0.01em;margin-bottom:1rem}
+  .hero h1 span{color:var(--gold);font-style:italic}
+  .hero-tagline{font-size:clamp(1rem,1.8vw,1.2rem);color:rgba(245,241,232,0.6);max-width:560px;line-height:1.6;margin-bottom:0.75rem;font-weight:300}
+  .hero-philosophy{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(198,161,91,0.7);border-left:2px solid rgba(198,161,91,0.3);padding-left:1rem;margin-bottom:2.5rem;max-width:480px}
+  .cta-group{display:flex;gap:1rem;flex-wrap:wrap}
+  .btn-primary{background:var(--gold);color:var(--char);padding:0.75rem 1.75rem;border:none;font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:background 0.2s}
+  .btn-primary:hover{background:var(--gold2)}
+  .btn-outline{background:transparent;color:var(--ivory);padding:0.75rem 1.75rem;border:1px solid rgba(245,241,232,0.3);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none;display:inline-block;transition:all 0.2s}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-stats{position:absolute;right:3rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2.5rem}
+  .stat-item{text-align:right}
+  .stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:600;color:var(--gold);line-height:1}
+  .stat-label{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,241,232,0.4);margin-top:0.2rem}
+  .scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(245,241,232,0.3);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase}
+  .scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(198,161,91,0.6),transparent)}
+
+  section{padding:5rem 3rem}
+  .section-label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+  .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:600;line-height:1.1;margin-bottom:2rem}
+
+  .about{background:#0d0d0d}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;max-width:1100px}
+  .about-story p{font-size:1rem;line-height:1.8;color:rgba(245,241,232,0.75);margin-bottom:1.25rem;font-weight:300}
+  .about-story p strong{color:var(--ivory);font-weight:500}
+  .about-right{}
+  .license-card{background:rgba(18,53,36,0.4);border:1px solid rgba(198,161,91,0.2);padding:1.5rem;margin-bottom:1rem;border-radius:4px}
+  .license-card h4{color:var(--gold);font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem}
+  .license-list{list-style:none}
+  .license-list li{font-size:0.88rem;color:rgba(245,241,232,0.7);padding:0.25rem 0;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;justify-content:space-between}
+  .license-list li:last-child{border-bottom:none}
+  .license-list span{color:var(--gold);font-size:0.78rem}
+
+  .timeline-section{background:var(--char)}
+  .timeline{position:relative;max-width:900px}
+  .timeline::before{content:'';position:absolute;left:120px;top:0;bottom:0;width:1px;background:rgba(198,161,91,0.2)}
+  .t-item{display:grid;grid-template-columns:110px 1fr;gap:2rem;margin-bottom:3rem;position:relative}
+  .t-item::after{content:'';position:absolute;left:116px;top:0.4rem;width:9px;height:9px;border-radius:50%;background:var(--gold);border:2px solid var(--char)}
+  .t-date{text-align:right;font-size:0.72rem;color:rgba(198,161,91,0.7);letter-spacing:0.08em;padding-top:0.1rem;line-height:1.4}
+  .t-content h3{font-size:1rem;font-weight:500;color:var(--ivory);margin-bottom:0.2rem}
+  .t-content h4{font-size:0.8rem;color:var(--gold);letter-spacing:0.05em;margin-bottom:0.5rem}
+  .t-content p{font-size:0.85rem;color:rgba(245,241,232,0.55);line-height:1.6}
+
+  .philosophy{background:#0d0d0d}
+  .phil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:0.5rem}
+  .phil-card{background:rgba(18,53,36,0.25);border:1px solid rgba(198,161,91,0.15);padding:2rem;border-radius:4px;transition:border-color 0.2s}
+  .phil-card:hover{border-color:rgba(198,161,91,0.4)}
+  .phil-icon{font-size:1.5rem;margin-bottom:1rem;color:var(--gold)}
+  .phil-card h3{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ivory);margin-bottom:0.75rem}
+  .phil-card p{font-size:0.85rem;color:rgba(245,241,232,0.55);line-height:1.7}
+
+  .impact{background:var(--char)}
+  .impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:3rem}
+  .impact-card{background:rgba(18,53,36,0.3);border:1px solid rgba(198,161,91,0.15);padding:1.75rem;text-align:center;border-radius:4px}
+  .impact-num{font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--gold);line-height:1;margin-bottom:0.25rem}
+  .impact-label{font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,241,232,0.45)}
+  .players-section{margin-top:1rem}
+  .players-label{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+  .player-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+  .player-tag{background:rgba(198,161,91,0.08);border:1px solid rgba(198,161,91,0.2);color:rgba(245,241,232,0.65);font-size:0.75rem;padding:0.25rem 0.65rem;border-radius:2px}
+  .player-tag.national{border-color:rgba(198,161,91,0.45);color:var(--gold)}
+
+  .initiatives{background:#0a0a0a}
+  .init-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .init-card{background:rgba(17,17,17,0.8);border:1px solid rgba(255,255,255,0.07);padding:2rem;border-radius:4px;border-top:3px solid var(--gold)}
+  .init-card h3{font-size:1rem;font-weight:500;color:var(--ivory);margin-bottom:0.35rem}
+  .init-meta{font-size:0.75rem;color:rgba(198,161,91,0.6);margin-bottom:1rem;letter-spacing:0.05em}
+  .init-card p{font-size:0.85rem;color:rgba(245,241,232,0.5);line-height:1.7}
+
+  .contact{background:var(--g3);text-align:center;padding:5rem 3rem}
+  .contact .section-title{color:var(--ivory)}
+  .contact-sub{font-size:1rem;color:rgba(245,241,232,0.55);margin-bottom:2.5rem;max-width:440px;margin-left:auto;margin-right:auto;line-height:1.6}
+  .contact-links{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap}
+  .contact-link{display:flex;align-items:center;gap:0.5rem;color:rgba(245,241,232,0.65);text-decoration:none;font-size:0.85rem;padding:0.75rem 1.25rem;border:1px solid rgba(198,161,91,0.2);border-radius:2px;transition:all 0.2s}
+  .contact-link:hover{color:var(--gold);border-color:var(--gold)}
+  .contact-link i{font-size:16px}
+
+  .divider{width:40px;height:2px;background:var(--gold);margin:1rem 0 1.75rem}
+</style>
+
+<h2 class="sr-only">Partha Protim Saikia — Football Coach & Sports Leader Portfolio Landing Page</h2>
+
+<nav class="nav">
+  <span class="nav-logo">P. P. Saikia</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-field">
+    <svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect x="40" y="40" width="720" height="520" rx="4" stroke="#C6A15B" stroke-width="1"/>
+      <rect x="40" y="40" width="720" height="520" rx="4" stroke="#C6A15B" stroke-width="0.5" stroke-dasharray="4 8" opacity="0.4"/>
+      <circle cx="400" cy="300" r="90" stroke="#C6A15B" stroke-width="1"/>
+      <circle cx="400" cy="300" r="8" fill="#C6A15B" opacity="0.6"/>
+      <line x1="40" y1="300" x2="760" y2="300" stroke="#C6A15B" stroke-width="0.5"/>
+      <line x1="400" y1="40" x2="400" y2="560" stroke="#C6A15B" stroke-width="0.5"/>
+      <rect x="40" y="40" width="120" height="520" stroke="#C6A15B" stroke-width="0.5"/>
+      <rect x="640" y="40" width="120" height="520" stroke="#C6A15B" stroke-width="0.5"/>
+      <path d="M 160 40 Q 160 170 220 300 Q 160 430 160 560" stroke="#C6A15B" stroke-width="0.5" fill="none"/>
+      <path d="M 640 40 Q 640 170 580 300 Q 640 430 640 560" stroke="#C6A15B" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+  <div style="position:relative;z-index:2;max-width:650px">
+    <div class="hero-badge">
+      <i class="ti ti-certificate" aria-hidden="true"></i>
+      AFC 'B' Licensed · Pune, India
+    </div>
+    <h1>Partha<br>Protim <span>Saikia</span></h1>
+    <p class="hero-tagline">Building Football Ecosystems Through Leadership, Education & Culture</p>
+    <p class="hero-philosophy">"Football is the medium. Human development is the mission."</p>
+    <div class="cta-group">
+      <a href="#about" class="btn-primary">View Work</a>
+      <a href="#contact" class="btn-outline">Contact</a>
+      <a href="#" class="btn-outline" onclick="event.preventDefault()">Download CV</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">7+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat-item"><div class="stat-num">20+</div><div class="stat-label">Players to National</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Enterprises Built</div></div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <p class="section-label">The Journey</p>
+      <h2 class="section-title">From Assam's<br>Fields to <span style="color:var(--gold)">Boardrooms</span></h2>
+      <div class="divider"></div>
+      <div class="about-story">
+        <p>Rooted in the grassroots of Assam and forged through the intensity of Pune's football ecosystem, I have spent over seven years at the rare intersection where <strong>the training pitch meets institutional thinking</strong>.</p>
+        <p>My path began in the academies of FC Pune City, evolved through community-centered football education with Enabling Leadership, and grew into building entire club systems — coaching senior women's squads, developing youth players to national selection, and managing all administrative operations simultaneously at UKM Kothrud FC.</p>
+        <p>Today, I operate as both a <strong>development coach</strong> and a <strong>sports enterprise builder</strong> — having co-founded Castle Sports Academy and led the corporate setup of Sentinel Sports Pvt. Ltd. in Assam. My education spans physical education science, international business, and a stack of coaching licenses up to AFC 'B' level.</p>
+        <p>I believe <strong>administration is the backbone of great sport</strong>, and every system I build is designed to outlast any one individual — built for culture, built for longevity.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="license-card">
+        <h4><i class="ti ti-award" aria-hidden="true"></i> Coaching Licences</h4>
+        <ul class="license-list">
+          <li>AFC 'B' License <span>2025</span></li>
+          <li>AFC 'C' License <span>2023</span></li>
+          <li>AIFF 'D' License <span>2021</span></li>
+          <li>AIFF Futsal Introductory <span></span></li>
+          <li>Premier Skills Level 2 Coach Educator <span></span></li>
+          <li>FA Talent ID Level 1 <span></span></li>
+          <li>USC Team Philosophy Development <span></span></li>
+        </ul>
+      </div>
+      <div class="license-card">
+        <h4><i class="ti ti-school" aria-hidden="true"></i> Education</h4>
+        <ul class="license-list">
+          <li>B.P.Ed — Punyashlok Ahiliyadevi University <span>2023</span></li>
+          <li>BBA International Business — MIT SOM <span>2019</span></li>
+          <li>HSSLC Commerce — Jagannath Barooah <span>2015</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="timeline-section" id="experience">
+  <p class="section-label">Career Timeline</p>
+  <h2 class="section-title" style="margin-bottom:3rem">A Decade in<br><span style="color:var(--gold)">Motion</span></h2>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-date">Jun 2025<br>– May 2026</div>
+      <div class="t-content">
+        <h3>Head Coach — Junior & Elite AIFF Youth League</h3>
+        <h4>UKM Kothrud FC · Pune</h4>
+        <p>Lead coach for Junior and Elite youth league squads. Full training, planning, competition strategy, and developing player pathways in collaboration with U15 staff.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Aug 2023<br>– Mar 2026</div>
+      <div class="t-content">
+        <h3>Head Football Coach & Senior Sports Faculty</h3>
+        <h4>Dhruv Global School · Pune</h4>
+        <p>Managed entire school football program. Delivered HPE curriculum for Grades 9–11, designed student sports analytics systems, coordinated large-scale sporting events.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Jul 2020<br>– May 2025</div>
+      <div class="t-content">
+        <h3>Head Coach — Women's Senior & U15</h3>
+        <h4>UKM Kothrud FC Girls · Pune</h4>
+        <p>Five seasons overseeing the women's program. Multiple players elevated to national-level selection. Integrated physical conditioning, tactical awareness, and technical development.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Jun 2019<br>– Present</div>
+      <div class="t-content">
+        <h3>Club Manager — Operations & Administration</h3>
+        <h4>UKM Kothrud FC · Pune</h4>
+        <p>Six-plus years managing all administrative functions: AIFF/WIFA/PDFA coordination, CRS/CMS systems, event logistics, curriculum development, governance documentation.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Jun 2019<br>– Mar 2022</div>
+      <div class="t-content">
+        <h3>Full-time Program Associate — Just For Kicks</h3>
+        <h4>Enabling Leadership · Pune</h4>
+        <p>Football-integrated leadership curriculum for under-resourced children. Led regional title-winning team to National Finals 2019/20. Pioneered the Blended Learning Project. Mentored two junior coaches.</p>
+      </div>
+    </div>
+    <div class="t-item">
+      <div class="t-date">Sep 2018<br>– Feb 2019</div>
+      <div class="t-content">
+        <h3>Assistant Coach — U13 & U15 Academy</h3>
+        <h4>FC Pune City · Pune</h4>
+        <p>Supported senior coaches Rakesh Walhekar and Mahesh Jagtap. Led sessions independently, produced video and analytical match reports.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <p class="section-label">Football Philosophy</p>
+  <h2 class="section-title">How I See<br>The <span style="color:var(--gold)">Game</span></h2>
+  <div class="divider"></div>
+  <div class="phil-grid">
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-users" aria-hidden="true"></i></div>
+      <h3>Long-Term Player Development</h3>
+      <p>Every training session is a brick in a longer architecture. Development is not about today's result — it is about building a player who can think, adapt, and lead at the next level.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-circuit-board" aria-hidden="true"></i></div>
+      <h3>Systems Over Individuals</h3>
+      <p>Great clubs run on great systems. I build structures — curricula, databases, governance frameworks — that create consistency and remove single points of failure.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-heart" aria-hidden="true"></i></div>
+      <h3>Education Through Sport</h3>
+      <p>Football is a vehicle. The real outcomes are discipline, resilience, collaboration, and self-belief — qualities that serve athletes long after the final whistle.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-eye" aria-hidden="true"></i></div>
+      <h3>Talent Identification</h3>
+      <p>True talent ID is patient, data-informed, and context-aware. It looks past the surface for the coachable qualities — mentality, movement, decision-making under pressure.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-globe" aria-hidden="true"></i></div>
+      <h3>Grassroots to Global Standards</h3>
+      <p>World-class football development does not belong only to elite academies. Indian football's future is built from the ground — in schools, local clubs, and community pitches.</p>
+    </div>
+    <div class="phil-card">
+      <div class="phil-icon"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+      <h3>Coaching Culture</h3>
+      <p>I invest in coaches as much as players. Mentoring junior coaches to lead independently creates multiplier effects — one good development culture produces many future leaders.</p>
+    </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <p class="section-label">Measurable Impact</p>
+  <h2 class="section-title">The Numbers<br>Behind the <span style="color:var(--gold)">Work</span></h2>
+  <div class="divider"></div>
+  <div class="impact-grid">
+    <div class="impact-card"><div class="impact-num">7+</div><div class="impact-label">Years Active</div></div>
+    <div class="impact-card"><div class="impact-num">20+</div><div class="impact-label">Players to National Level</div></div>
+    <div class="impact-card"><div class="impact-num">3</div><div class="impact-label">Enterprises Founded / Led</div></div>
+    <div class="impact-card"><div class="impact-num">5</div><div class="impact-label">Women's Seasons Coached</div></div>
+  </div>
+  <div class="players-section">
+    <p class="players-label">National-Level Selections</p>
+    <div class="player-tags">
+      <span class="player-tag national">Tejaswini Thappa</span>
+      <span class="player-tag national">Navmi Shanbaug</span>
+      <span class="player-tag national">Nirve Shinde</span>
+      <span class="player-tag national">Himani Rawat</span>
+      <span class="player-tag national">Kshiti Joshi</span>
+      <span class="player-tag national">Aarna Sindhav</span>
+      <span class="player-tag national">Kartikeya Reddy</span>
+      <span class="player-tag national">Siddharth Dubey</span>
+    </div>
+    <p class="players-label" style="margin-top:1.25rem">State Selections</p>
+    <div class="player-tags">
+      <span class="player-tag">Simran Sherla</span>
+      <span class="player-tag">Samarth Pendlewad</span>
+      <span class="player-tag">Bhargavi Belose</span>
+      <span class="player-tag">Prisha Shah</span>
+      <span class="player-tag">Riya Jangid</span>
+      <span class="player-tag">Aarya Choudhare</span>
+      <span class="player-tag">Sameedha Patil</span>
+    </div>
+    <p class="players-label" style="margin-top:1.25rem">Special Achievements</p>
+    <div class="player-tags">
+      <span class="player-tag" style="border-color:rgba(198,161,91,0.3);color:rgba(245,241,232,0.7)">Sanskar Sangvi — India Camp</span>
+      <span class="player-tag" style="border-color:rgba(198,161,91,0.3);color:rgba(245,241,232,0.7)">Ruturaj Patil — FC Madras Selection</span>
+      <span class="player-tag" style="border-color:rgba(198,161,91,0.3);color:rgba(245,241,232,0.7)">Project Mahadeva</span>
+    </div>
+  </div>
+</section>
+
+<section class="initiatives" id="initiatives">
+  <p class="section-label">Key Initiatives</p>
+  <h2 class="section-title">Projects &<br><span style="color:var(--gold)">Enterprises</span></h2>
+  <div class="divider"></div>
+  <div class="init-grid">
+    <div class="init-card">
+      <h3>UKM Kothrud FC</h3>
+      <p class="init-meta">Pune · Jun 2019 – Present</p>
+      <p>Over six years building a complete club ecosystem — player data systems (CRS/CMS), AIFF/WIFA/PDFA coordination, event management, seasonal curricula, and institutional governance frameworks.</p>
+    </div>
+    <div class="init-card">
+      <h3>Castle Sports Academy</h3>
+      <p class="init-meta">Pune · Dec 2025 – Feb 2026</p>
+      <p>Co-founded and led end-to-end setup from ideation through documentation to full operational planning. Developed institutional vision, coaching philosophy framework, and AIFF-compliant governance documentation.</p>
+    </div>
+    <div class="init-card">
+      <h3>Sentinel Sports Pvt. Ltd.</h3>
+      <p class="init-meta">Assam · Jan 2026 – Apr 2026</p>
+      <p>Setup lead for private sports enterprise from incorporation to functional launch. Designed organisational structure, program offerings, operational SOPs, and stakeholder engagement strategy across Assam's sporting ecosystem.</p>
+    </div>
+    <div class="init-card">
+      <h3>Just For Kicks — Blended Learning</h3>
+      <p class="init-meta">Enabling Leadership · 2019–2022</p>
+      <p>Pioneered a blended learning model fusing football with leadership education for under-resourced children. Co-created curriculum with Teach For India fellows. Built assessment rubrics for tracking individual player progress.</p>
+    </div>
+    <div class="init-card">
+      <h3>Pune District U17 Girls</h3>
+      <p class="init-meta">PDFA · May–Jun 2024</p>
+      <p>Selected and trained the district squad for the WIFA Inter-District U17 Tournament. Secured third place. Three players earned Maharashtra State representation.</p>
+    </div>
+    <div class="init-card">
+      <h3>AI-Enabled Performance Analysis</h3>
+      <p class="init-meta">Ongoing</p>
+      <p>Leveraging generative AI platforms (ChatGPT, Claude, Grok, Gemini, Kling) for performance datasets, scouting reports, session planning, and video content production — bringing modern sports-tech to Indian football.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <p class="section-label" style="text-align:center">Get In Touch</p>
+  <h2 class="section-title" style="font-size:clamp(2rem,4vw,3rem)">Let's Build<br>Something <span style="color:var(--gold)">Lasting</span></h2>
+  <p class="contact-sub">Open to coaching roles, administration positions, academy partnerships, sports enterprise collaborations, and speaking engagements. Based in Pune. Available globally.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:psaikiapartha@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i> psaikiapartha@gmail.com</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/partha-protim-saikia-26173017a/" target="_blank"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    <a class="contact-link" href="tel:+919359992677"><i class="ti ti-phone" aria-hidden="true"></i> +91 93599 92677</a>
+  </div>
+  <p style="margin-top:3rem;font-size:0.72rem;color:rgba(245,241,232,0.2);letter-spacing:0.1em;text-transform:uppercase">Pune, Maharashtra · India</p>
+</section>
